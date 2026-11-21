@@ -1,0 +1,11 @@
+--- a/scribus/pdf_analyzer.cpp	2026-10-27 20:33:41.000000000 +0100
++++ b/scribus/pdf_analyzer.cpp	2026-12-12 12:49:26.100934399 +0100
+@@ -222,7 +222,7 @@
+ 
+ 		// find a resource with ColorSpace entry
+ 		PdfResources* canvasRsrc = canvas->GetResources();
+-		PdfObject* resources = &(canvasRsrc->GetObject());
++		PdfObject* resources = canvasRsrc ? &(canvasRsrc->GetObject()) : nullptr;
+ 		for (PdfDictionary* par = canvasDict, *parentDict = nullptr; par && !resources; par = parentDict)
+ 		{
+ 			resources = par->FindKey("Resources");

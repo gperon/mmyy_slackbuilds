@@ -1,0 +1,12 @@
+PRGNAM="piper-tts"
+VERSION="1.8.0"
+HOMEPAGE="https://github.com/OHF-Voice/piper1-gpl"
+DOWNLOAD="https://github.com/OHF-Voice/piper1-gpl/archive/v1.8.0/piper1-gpl-1.8.0.tar.gz \
+          https://github.com/espeak-ng/espeak-ng/archive/724808c5a83f9ef95fdd0db886ba7ba537ff224a/espeak-ng-724808c5a83f9ef95fdd0db886ba7ba537ff224a.tar.gz"
+MD5SUM="5e299868061a541ff8cf2751259a041e \
+        125f2398ccba3995e5a95b68a9a50c95"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
+REQUIRES="onnxruntime python-pathvalidate"
+MAINTAINER="Giorgio Peron"
+EMAIL="giorgio.peron@gmail.com"

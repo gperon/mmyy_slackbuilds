@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+         |-----handy-ruler------------------------------------------------------|
+piper-tts: piper-tts (fast and local neural text-to-speech engine)
+piper-tts:
+piper-tts: Piper is a fast, local neural text-to-speech system that sounds
+piper-tts: natural and runs on modest hardware. It uses VITS voice models
+piper-tts: exported to ONNX and espeak-ng for phonemization, and is used by
+piper-tts: Home Assistant, Speech Dispatcher and many other projects.
+piper-tts:
+piper-tts: The command is installed as piper-tts.
+piper-tts:
+piper-tts: Homepage: https://github.com/OHF-Voice/piper1-gpl
+piper-tts:

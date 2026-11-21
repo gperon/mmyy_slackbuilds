@@ -1,0 +1,22 @@
+Piper is a fast, local neural text-to-speech system that sounds natural
+and runs on modest hardware. It uses VITS voice models exported to ONNX
+(run with onnxruntime) and espeak-ng for phonemization.
+
+The command line program is installed as /usr/bin/piper-tts, to avoid a
+conflict with system/piper (the GTK mouse configuration tool).
+
+Voices are not included. Download one, then synthesize to a WAV file:
+
+  python3 -m piper.download_voices --data-dir ~/.local/share/piper \
+    en_US-lessac-medium
+  echo 'Hello world' | piper-tts -m en_US-lessac-medium \
+    --data-dir ~/.local/share/piper -f hello.wav
+
+Run "python3 -m piper.download_voices" without arguments to list voices.
+Voice samples: https://huggingface.co/rhasspy/piper-voices
+
+espeak-ng is built from the commit pinned by upstream and linked
+statically into the Python module, so the system espeak-ng is not used.
+
+The optional HTTP server (python3 -m piper.http_server) needs Flask, and
+training needs PyTorch and other modules: they are not required.

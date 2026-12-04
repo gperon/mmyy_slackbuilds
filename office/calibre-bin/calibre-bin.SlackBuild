@@ -28,7 +28,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=calibre-bin
-VERSION=${VERSION:-7.16.0}
+VERSION=${VERSION:-9.20.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -64,6 +64,7 @@ XDG_DATA_DIRS=$PKG/usr/share XDG_CONFIG_HOME=$PKG/root/.config opt/calibre/calib
 rmdir -p root/.config
 shopt -s extglob
 rm -r usr/share/{desktop-directories,mime/!(packages)}
+rm usr/share/applications/intent.cache
 shopt -u extglob
 rm -f usr/share/applications/mimeinfo.cache
 

@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=shiboken6
-VERSION=${VERSION:-6.11.3}
+VERSION=${VERSION:-6.12.1}
 SRCNAM=pyside-setup-everywhere-src
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
@@ -72,9 +72,6 @@ rm -rf $SRCNAM-$VERSION
 tar xvf $CWD/$SRCNAM-$VERSION.tar.xz
 cd $SRCNAM-$VERSION
 
-patch -p1 -i $CWD/0001-Fix-header-installation-path-to-follow-filesystem-st.patch
-patch -p1 -i $CWD/0002-Fix-header-packaging-and-include-path-regressions.patch
-
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
@@ -99,14 +96,14 @@ cmake --build build
 DESTDIR="$PKG" cmake --install build/sources/shiboken6
 # Install egg-info
 export PATH="/usr/lib/qt6/bin:$PATH"
-python setup.py egg_info --build-type=shiboken6
-_pythonpath=`python -c "from sysconfig import get_path; print(get_path('platlib'))"`
+python3 setup.py egg_info --build-type=shiboken6
+_pythonpath=`python3 -c "from sysconfig import get_path; print(get_path('platlib'))"`
 mkdir -p "$PKG"/$_pythonpath
 cp -r shiboken6.egg-info "$PKG"/$_pythonpath
 
 DESTDIR="$PKG" cmake --install build/sources/shiboken6_generator           
 # Install egg-info
-python setup.py egg_info --build-type=shiboken6-generator
+python3 setup.py egg_info --build-type=shiboken6-generator
 cp -r shiboken6_generator.egg-info "$PKG"/$_pythonpath
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \

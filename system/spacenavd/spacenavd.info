@@ -1,0 +1,12 @@
+PRGNAM="spacenavd"
+VERSION="1.4"
+HOMEPAGE="https://spacenav.sourceforge.net/"
+DOWNLOAD="https://github.com/FreeSpacenav/spacenavd/releases/download/v1.4/spacenavd-1.4.tar.gz \
+          https://github.com/FreeSpacenav/libspnav/releases/download/v1.2/libspnav-1.2.tar.gz"
+MD5SUM="7ffe21794bbaeefd126eee90fa1722cd \
+  402f765e916ec9215e028c83b43ae62d"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
+REQUIRES=""
+MAINTAINER="Giorgio Peron"
+EMAIL="giorgio.peron@gmail.com"

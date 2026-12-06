@@ -1,0 +1,11 @@
+--2026-12-04 21:00:41--  https://community.ardour.org/download?architecture=x86_64
+Resolving community.ardour.org (community.ardour.org)... 54.235.123.47
+Connecting to community.ardour.org (community.ardour.org)|54.235.123.47|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘download?architecture=x86_64’
+
+download?architecture=x86_64     [<=>                                         ]       0  --.-KB/s               download?architecture=x86_64     [ <=>                                        ]  14.18K  --.-KB/s    in 0s      
+
+2026-12-04 21:00:42 (933 MB/s) - ‘download?architecture=x86_64’ saved [14516]
+

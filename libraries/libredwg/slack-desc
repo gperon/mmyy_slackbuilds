@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+        |-----handy-ruler------------------------------------------------------|
+libredwg: libredwg (free C library to read and write DWG files)
+libredwg:
+libredwg: LibreDWG is a free C library to read and write DWG and DXF files,
+libredwg: the native file formats of AutoCAD. It reads and writes all DWG
+libredwg: versions and includes example programs: dwgread, dwgwrite,
+libredwg: dwgrewrite, dwg2dxf, dxf2dwg, dwg2SVG, dwggrep, dwglayers and more.
+libredwg: Python bindings are built when Python 3 is available.
+libredwg:
+libredwg: Homepage: https://www.gnu.org/software/libredwg/
+libredwg:
+libredwg:

@@ -1,0 +1,7 @@
+LibreDWG is a free C library to read and write DWG (and DXF) files,
+the native file format of AutoCAD. It is part of the GNU project.
+
+The package includes the shared library and headers, the example
+command-line tools (dwgread, dwgwrite, dwgrewrite, dwg2dxf, dxf2dwg,
+dwg2SVG, dwggrep, dwglayers, ...), the info manual and, when Python 3
+is available, the Python bindings.

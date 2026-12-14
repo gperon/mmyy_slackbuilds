@@ -1,0 +1,57 @@
+--- a/include/xlnt/cell/phonetic_run.hpp
++++ b/include/xlnt/cell/phonetic_run.hpp
+@@ -25,3 +25,4 @@
+ 
++#include <cstdint>
+ #include <string>
+ 
+--- a/include/xlnt/cell/phonetic_run.hpp
++++ b/include/xlnt/cell/phonetic_run.hpp
+@@ -36,8 +36,8 @@ 
+ struct XLNT_API phonetic_run
+ {
+     std::string text;
+-    uint32_t start;
+-    uint32_t end;
++    std::uint32_t start;
++    std::uint32_t end;
+     bool preserve_space;
+ 
+     bool operator==(const phonetic_run &other) const;
+--- a/source/utils/time.cpp
++++ b/source/utils/time.cpp
+@@ -21,7 +21,8 @@
+ // @license: http://www.opensource.org/licenses/mit-license.php
+ // @author: see AUTHORS file
+ #include <cmath>
+ #include <ctime>
++#include <cstdint>
+ 
+ #include <xlnt/utils/time.hpp>
+ 
+--- a/source/utils/timedelta.cpp
++++ b/source/utils/timedelta.cpp
+@@ -21,6 +21,7 @@
+ // @license: http://www.opensource.org/licenses/mit-license.php
+ // @author: see AUTHORS file
+ #include <cmath>
+ #include <ctime>
++#include <cstdint>
+ 
+ #include <xlnt/utils/timedelta.hpp>
+--- a/include/xlnt/utils/variant.hpp
++++ b/include/xlnt/utils/variant.hpp
+@@ -24,4 +24,5 @@
+ #pragma once
+ 
++#include <cstdint>
+ #include <string>
+ #include <vector>
+--- a/source/detail/number_format/number_formatter.cpp
++++ b/source/detail/number_format/number_formatter.cpp
+@@ -25,4 +25,5 @@
+ #include <cctype>
+ #include <cmath>
++#include <limits>
+  
+ #include <xlnt/utils/exceptions.hpp>

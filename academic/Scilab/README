@@ -1,0 +1,21 @@
+Scilab is an open source, cross-platform numerical computational
+package and a high-level, numerically oriented programming language.
+It can be used for signal processing, statistical analysis, image
+enhancement, fluid dynamics simulations, numerical optimization, and
+modeling and simulation of explicit and implicit dynamical systems.
+
+This package builds Scilab from source and links it against the system
+libraries (HDF5, matio, ARPACK-NG, SuiteSparse, Arrow, xlnt, ...).
+From the upstream prerequirements archive only the Java thirdparty
+jars, their native helpers (jogl, JavaFX, JCEF) and the CppServer,
+CppCommon, asio and fmt libraries used by the webtools module are
+taken.  The CppServer libraries are prebuilt against OpenSSL 1.1 and
+Scilab's own libstdc++, so those copies are installed too, privately,
+in /usr/lib64/scilab/thirdparty.  zulu-openjdk25 is the Java runtime.
+
+The online help is not built (--disable-build-help).
+
+NOTE: Scilab is not compatible with the "scilab" package (the upstream
+binary build installed in /opt/scilab): both ship the same desktop
+files, icons, MIME data and pkg-config file.  Remove scilab before
+installing Scilab (removepkg scilab) and do not install them together.

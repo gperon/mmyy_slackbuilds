@@ -27,7 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 PRGNAM=pyside6
 SRCNAM=pyside-setup-everywhere-src
 VERSION=${VERSION:-6.12.1}
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -106,9 +106,10 @@ echo "exec designer6 \$@" >> pyside6-designer
 install -Dm755 pyside6-designer -t "$PKG"/usr/bin
 
 # path fix
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 if [ "$LIBDIRSUFFIX" = "64" ]; then
-    cd $PKG/usr/lib$LIBDIRSUFFIX/python3.12/site-packages/
-    ln -sf ../../../lib/python3.12/site-packages/PySide6 PySide6
+    cd $PKG/usr/lib$LIBDIRSUFFIX/python$PYVER/site-packages/
+    ln -sf ../../../lib/python$PYVER/site-packages/PySide6 PySide6
     cd -
 fi
 sed -i "s/libdir=lib$LIBDIRSUFFIX/libdir=\/usr\/lib$LIBDIRSUFFIX/g" $PKG/usr/lib$LIBDIRSUFFIX/pkgconfig/pyside6.pc

@@ -28,7 +28,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=FreeCAD
 VERSION=${VERSION:-26.3}
-BUILD=${BUILD:-2}
+BUILD=${BUILD:-3}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -120,6 +120,7 @@ find -L . \
 # Fix to build with Boost 1.89.0 and later
 sed -i 's,regex system,regex,' cMake/FreeCAD_Helpers/SetupBoost.cmake
 
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 cmake -B build -G Ninja -S . -W no-dev \
   -DBUILD_ENABLE_CXX_STD=C++17 \
   -DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
@@ -149,10 +150,10 @@ cmake -B build -G Ninja -S . -W no-dev \
   -DFREECAD_USE_PYSIDE6=ON \
   -DFREECAD_USE_SHIBOKEN6=ON \
   -DSHIBOKEN_PYTHON_INCLUDE_DIRS=/usr/include/shiboken6 \
-  -DSHIBOKEN_PYTHON_LIBRARIES=/usr/lib64/python3.12/site-packages/shiboken6 \
+  -DSHIBOKEN_PYTHON_LIBRARIES=/usr/lib$LIBDIRSUFFIX/python$PYVER/site-packages/shiboken6 \
   -DPYTHON_EXECUTABLE=/usr/bin/python3 \
-  -DPYTHON_LIBRARY==/usr/lib$LIBDIRSUFFIX/python3.12/ \
-  -DPYTHON_PACKAGES_PATH=/usr/lib$LIBDIRSUFFIX/python3.12/site-packages/ \
+  -DPYTHON_LIBRARY==/usr/lib$LIBDIRSUFFIX/python$PYVER/ \
+  -DPYTHON_PACKAGES_PATH=/usr/lib$LIBDIRSUFFIX/python$PYVER/site-packages/ \
   -DINSTALL_TO_SITEPACKAGES=ON \
   -DOCCT_CMAKE_FALLBACK=ON \
   -DUSE_CUDA=ON \

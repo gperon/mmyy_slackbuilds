@@ -27,7 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 PRGNAM=shiboken6
 VERSION=${VERSION:-6.12.1}
 SRCNAM=pyside-setup-everywhere-src
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -117,9 +117,10 @@ for file in $(find $PKG | xargs file | grep -e "executable" -e "shared object" |
 done
 
 # path fix
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 if [ "$LIBDIRSUFFIX" = "64" ]; then
-    cd $PKG/usr/lib$LIBDIRSUFFIX/python3.12/site-packages/
-    ln -sf ../../../lib/python3.12/site-packages/shiboken6 shiboken6
+    cd $PKG/usr/lib$LIBDIRSUFFIX/python$PYVER/site-packages/
+    ln -sf ../../../lib/python$PYVER/site-packages/shiboken6 shiboken6
     cd -
 fi
 

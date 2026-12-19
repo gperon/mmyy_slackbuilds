@@ -27,7 +27,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=pstoedit
-VERSION=${VERSION:-4.3}
+VERSION=${VERSION:-4.4}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -78,9 +78,15 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
+# qmake puts -L/usr/lib64 ahead of the build tree, so the GUI links
+# against an already installed (older) libpstoedit and fails with
+# undefined symbols. Link the freshly built library by path instead.
+sed -i 's|-L\.\./\.\./src/\.libs -lpstoedit|../../src/.libs/libpstoedit.so|' \
+  QT/PstoeditQtGui/PstoeditQtGui.pro
+
 sh autogen.sh
 CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS -std=c++14" \
+CXXFLAGS="$SLKCFLAGS" \
 ./configure \
   --prefix=/usr \
   --libdir=/usr/lib$LIBDIRSUFFIX \
@@ -89,10 +95,6 @@ CXXFLAGS="$SLKCFLAGS -std=c++14" \
   --mandir=/usr/man \
   --docdir=/usr/doc/$PRGNAM-$VERSION \
   --build=$ARCH-slackware-linux
-
-# apply patch to fix a wrong -L flag for linking the GUI part
-# see https://github.com/woglu/pstoedit/commit/49110782751abeb324fa1251f812dca09fb18e08
-patch -p 0 < $CWD/patch1
 
 make
 make install DESTDIR=$PKG

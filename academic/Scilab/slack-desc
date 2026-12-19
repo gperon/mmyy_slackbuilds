@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+      |-----handy-ruler------------------------------------------------------|
+Scilab: Scilab (numerical computing package)
+Scilab:
+Scilab: Scilab is an open source, cross-platform numerical computational
+Scilab: package and a high-level, numerically oriented programming language.
+Scilab:
+Scilab: This package is built from source against the system libraries.
+Scilab: It conflicts with the binary "scilab" package.
+Scilab:
+Scilab: Homepage: https://www.scilab.org
+Scilab:
+Scilab:

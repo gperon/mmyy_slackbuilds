@@ -1,0 +1,8 @@
+--- a/scilab/modules/elementary_functions/src/fortran/bdiag.f
++++ b/scilab/modules/elementary_functions/src/fortran/bdiag.f
+@@ -1,4 +1,5 @@
+       subroutine bdiag(lda,n,a,epsshr,rmax,er,ei,bs,x,xi,scale,
+      1                 job,fail)
++      external split
+ c
+ c!purpose

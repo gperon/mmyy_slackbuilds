@@ -1,0 +1,201 @@
+#!/bin/bash
+
+# Slackware build script for Scilab (built from source)
+
+# Copyright 2011-2015  Fridrich von Stauffenberg <cancellor2@gmail.com>
+# Copyright 2018-2022 Edward W. Koenig ,kingbeowulf@gmail.com>
+# Copyright 2026 Giorgio Peron <giorgio.peron@gmail.com>, Belluno, Italy
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+# THIS SOFTWARE IS PROVIDED BY THE AUTHOR ''AS IS'' AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+# EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+# PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+# OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+# ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=Scilab
+SRCNAM=scilab
+VERSION=${VERSION:-2027.0.0}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i686 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" = "x86_64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
+else
+  printf "\n\n$ARCH is not supported...\n"
+  exit 1
+fi
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $SRCNAM-$VERSION
+tar xvf $CWD/$SRCNAM-$VERSION.tar.bz2
+cd $SRCNAM-$VERSION
+chown -R root:root .
+find -L . \
+ \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
+  -o -perm 511 \) -exec chmod 755 {} \+ -o \
+ \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
+  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \+
+
+patch -p1 < $CWD/libxml.patch
+patch -p1 < $CWD/bdiag.patch
+
+cd $SRCNAM
+
+# From the upstream prerequirements bundle take only what has no system
+# package: the Java thirdparty jars, their native helpers (jogl, JavaFX,
+# JCEF) and CppServer/CppCommon/asio/fmt (needed by modules/webtools).
+# The CppServer libraries are prebuilt against OpenSSL 1.1 and Scilab's own
+# libstdc++/libgcc_s, so those come along and stay private to Scilab.
+# Everything else (BLAS, HDF5, matio, Arrow, ...) comes from the system.
+PREREQ=$CWD/prerequirements-$SRCNAM-$VERSION.bin.x86_64-linux-gnu.tar.xz
+JAVANATIVES="libgluegen_rt.so libjogl_desktop.so libnativewindow_awt.so
+  libnativewindow_drm.so libnativewindow_x11.so libnewt_drm.so libnewt_head.so
+  libprism_es2.so libglass.so libglassgtk3.so libprism_sw.so"
+CPPSERVERLIBS="libasio.so libfmt.so libcppcommon.so libcppserver.so
+  libssl.so.1.1 libcrypto.so.1.1"
+tar xvf $PREREQ --no-same-owner thirdparty lib/thirdparty/jcef \
+  $(for l in $JAVANATIVES $CPPSERVERLIBS; do echo lib/thirdparty/$l; done) \
+  lib/thirdparty/redist/libscistdc++.so.6 lib/thirdparty/redist/libscigcc_s.so.1 \
+  usr/include/cppserver usr/include/cppcommon usr/include/asio usr/include/fmt
+rm -f lib/thirdparty/jcef/*.debug
+# CppServer layout expected by --with-cppserver: <dir>/{cppserver,...} and
+# <dir>/../lib/lib*.so
+mkdir -p cppserver
+mv usr/include cppserver/include
+ln -s ../lib/thirdparty cppserver/lib
+# configure switches to "devtools" mode (bundled everything) if usr/ exists
+rmdir usr
+
+# The macros are compiled by running the freshly built scilab-cli with
+# HOME set to a build-home dir; make it absolute (a relative HOME breaks
+# tools like ccache and leaves the macros silently unbuilt).
+sed -i 's|mktemp -d $(top_builddir)/.scilab-build-home-|mktemp -d $(abs_top_builddir)/.scilab-build-home-|' \
+  Makefile.in
+
+export JAVA_HOME=${JAVA_HOME:-/usr/lib$LIBDIRSUFFIX/zulu-openjdk25}
+export PATH="$JAVA_HOME/bin:$PATH"
+
+./configure \
+  --prefix=/usr \
+  --libdir=/usr/lib${LIBDIRSUFFIX} \
+  --sysconfdir=/etc \
+  --mandir=/usr/man \
+  --docdir=/usr/doc/$PRGNAM-$VERSION \
+  --with-jdk=$JAVA_HOME \
+  --with-fftw \
+  --with-arpack-ng \
+  --with-arpack-library=/usr/lib$LIBDIRSUFFIX \
+  --with-gcc \
+  --with-gfortran \
+  --with-tk \
+  --with-umfpack \
+  --with-umfpack-include=/usr/include/suitesparse \
+  --with-umfpack-library=/usr/lib$LIBDIRSUFFIX \
+  --with-mpi \
+  --with-matio \
+  --with-hdf5-include=/usr/include \
+  --with-hdf5-library=/usr/lib$LIBDIRSUFFIX \
+  --with-eigen-include=/usr/include/eigen3 \
+  --with-klu-include=/usr/include/suitesparse \
+  --with-klu-library=/usr/lib$LIBDIRSUFFIX \
+  --with-x \
+  --with-cppserver=$(pwd)/cppserver/include \
+  --disable-build-doxygen \
+  --disable-build-help \
+  --disable-debug-java \
+  --disable-static-system-lib \
+  --disable-static \
+  --without-tests \
+  --build=$ARCH-slackware-linux \
+  FFLAGS="$SLKCFLAGS -fallow-argument-mismatch" \
+  CFLAGS="$SLKCFLAGS -fcommon -std=gnu11" \
+  CXXFLAGS="$SLKCFLAGS -fcommon"
+
+make
+# make ignores a failure of the macros step: check it really built them
+[ -e modules/core/macros/lib ] || { echo "Scilab macros were not built"; exit 1; }
+make install DESTDIR=$PKG
+
+# Ship the thirdparty jars and point classpath.xml at their final location.
+cp -a thirdparty $PKG/usr/share/scilab/
+sed -i "s|$(pwd)/thirdparty/|/usr/share/scilab/thirdparty/|g" \
+  $PKG/usr/share/scilab/etc/classpath.xml
+mkdir -p $PKG/usr/lib$LIBDIRSUFFIX/scilab $PKG/usr/share/scilab/lib
+cp -a lib/thirdparty $PKG/usr/lib$LIBDIRSUFFIX/scilab/
+ln -s ../../../lib$LIBDIRSUFFIX/scilab/thirdparty $PKG/usr/share/scilab/lib/thirdparty
+find $PKG/usr/lib$LIBDIRSUFFIX/scilab/thirdparty -type f -name '*.so*' -exec chmod 755 {} \+
+
+# Scilab dlopen()s its module libraries by name: put /usr/lib64/scilab in
+# LD_LIBRARY_PATH in the launchers (the source-build branch only adds
+# $SCI/lib64/scilab, i.e. /usr/share/scilab/lib64/scilab).
+for f in scilab scilab-cli scilab-adv-cli scinotes xcos; do
+  sed -i 's|^    PATH="\$SCI:\$SCI/bin:\$PATH"$|&\n    LD_LIBRARY_PATH=/usr/lib'"$LIBDIRSUFFIX"'/scilab${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\n    export LD_LIBRARY_PATH|' \
+    $PKG/usr/bin/$f
+  grep -q "^    LD_LIBRARY_PATH=/usr/lib$LIBDIRSUFFIX/scilab" $PKG/usr/bin/$f || \
+    { echo "Failed to patch the $f launcher"; exit 1; }
+done
+
+rm -f $PKG/usr/lib$LIBDIRSUFFIX/scilab/*.la
+
+# FMU unit-test fixtures: drop the 32-bit binaries, make the 64-bit ones +x
+find $PKG/usr/share/scilab/modules/fmu/tests -type d -name linux32 -prune -exec rm -rf {} \+
+find $PKG/usr/share/scilab/modules/fmu/tests -type f -name '*.so' -exec chmod 755 {} \+
+
+# Let the Scilab libraries using CppServer find the private copies.
+for f in $(grep -l libcppserver.so $PKG/usr/lib$LIBDIRSUFFIX/scilab/*.so* 2>/dev/null); do
+  [ -L $f ] || patchelf --add-rpath /usr/lib$LIBDIRSUFFIX/scilab/thirdparty $f
+done
+
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+
+find $PKG/usr/man -type f -exec gzip -9 {} \+ 2>/dev/null || true
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cp -a ACKNOWLEDGEMENTS CHANGES.md COPYING README.md \
+  $PKG/usr/doc/$PRGNAM-$VERSION 2>/dev/null || true
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

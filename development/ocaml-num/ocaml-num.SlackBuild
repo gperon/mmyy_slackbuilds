@@ -66,9 +66,9 @@ find -L . \
 
 dune build
 
-LIBDIR=$PKG/$(ocamlfind printconf destdir)
-mkdir -p $LIBDIR
-dune install --prefix $PKG/usr --libdir $LIBDIR
+LIBDIR=$(ocamlfind printconf destdir)
+mkdir -p $PKG/$LIBDIR
+dune install --destdir $PKG --prefix /usr --libdir $LIBDIR
 mv $PKG/usr/doc/num $PKG/usr/doc/$PRGNAM-$VERSION
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \

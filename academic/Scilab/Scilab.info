@@ -1,0 +1,12 @@
+PRGNAM="Scilab"
+VERSION="2027.0.0"
+HOMEPAGE="https://www.scilab.org"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://gitlab.com/scilab/scilab/-/archive/2027.0.0/scilab-2027.0.0.tar.bz2 \
+                 https://www.scilab.org/download/2027.0.0/prerequirements-scilab-2027.0.0.bin.x86_64-linux-gnu.tar.xz"
+MD5SUM_x86_64="a26d5db638bcdf83c4ff7833c1450cab \
+               53a275922bc1ccac3593a63b32b108fb"
+REQUIRES="matio xlnt apache-arrow openmpi arpack-ng ocaml-num zulu-openjdk25 apache-ant suitesparse"
+MAINTAINER="Giorgio Peron"
+EMAIL="giorgio.peron@gmail.com"

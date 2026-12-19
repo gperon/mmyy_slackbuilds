@@ -1,0 +1,12 @@
+Qt6 extra packages.
+
+Slackware's qt6 package already provides all the Qt6 modules except
+QtQuick3DXr (Qt Quick 3D XR), which requires OpenXR. This package
+builds qtquick3d against the system Qt6 and ships only the Quick3DXr
+library, its QML plugin and development files, so it does not
+overwrite any file of the official qt6 package.
+
+This is not a standard SlackBuilds script, so use with care.
+The software is retrieved from the Qt GIT repository.
+This package version must be in sync with Slackware official
+package qt6.

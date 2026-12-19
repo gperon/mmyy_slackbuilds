@@ -24,7 +24,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=claude-desktop
-VERSION=${VERSION:-1.25927.0}
+VERSION=${VERSION:-18.35363.2}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -80,6 +80,10 @@ find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | gr
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs chmod 0755 2> /dev/null || true
+
+# Register the .mcpb, .dxt and .skill MIME types (done by the .deb postinst)
+install -Dm644 $PKG/usr/lib64/$PRGNAM/resources/linux-mime/com.anthropic.Claude.xml \
+  $PKG/usr/share/mime/packages/com.anthropic.Claude.xml
 
 rm -f $PKG/usr/bin/claude-desktop
 ln -sf ../lib64/claude-desktop/claude-desktop $PKG/usr/bin/claude-desktop
